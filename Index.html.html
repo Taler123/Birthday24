@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>З Днем Народження кохана!</title>
+    <style>
+        /* Базові стилі */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            /* Дозволяємо вертикальний скрол, якщо контент не вміщається */
+            overflow-y: auto; 
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px; /* Відступи, щоб картка не липла до країв екрану */
+        }
+
+        /* Конфеті на фоні */
+        .confetti-container {
+            position: fixed; /* Змінено на fixed, щоб конфеті не рухалось при скролі */
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 24px;
+            background-color: #fff;
+            opacity: 0.7;
+            animation: fall 4s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); top: 0; }
+            100% { transform: translateY(100vh) rotate(360deg); top: 0; }
+        }
+
+        /* Головна картка */
+        .card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 60px 50px;
+            border-radius: 32px;
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+            text-align: center;
+            max-width: 650px;
+            width: 100%;
+            z-index: 10;
+            transform: scale(0.9);
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            to { transform: scale(1); }
+        }
+
+        .cake-icon {
+            font-size: 90px;
+            margin-bottom: 25px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: #444;
+            font-size: 1.5rem;
+            margin-bottom: 35px;
+        }
+
+        /* Кнопка */
+        .btn {
+            background: linear-gradient(45deg, #ff4081, #e91e63);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.55);
+        }
+
+        /* Виправлений блок привітання */
+        .secret-message {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            /* Плавний перехід для адаптивної висоти */
+            transition: max-height 0.5s ease-in-out, opacity 0.4s ease-in-out, margin-top 0.3s;
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #222;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 16px;
+        }
+
+        .secret-message.show {
+            max-height: 1000px; /* Великий запас, щоб текст будь-якої довжини відкривався повністю */
+            opacity: 1;
+            margin-top: 35px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* АДАПТИВНІСТЬ ДЛЯ СМАРТФОНІВ (Екрани менше 600px) */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .card {
+                padding: 35px 20px; /* Зменшуємо внутрішні відступи картки */
+                border-radius: 24px;
+            }
+
+            .cake-icon {
+                font-size: 65px; /* Менший емодзі */
+                margin-bottom: 15px;
+            }
+
+            h1 {
+                font-size: 2.2rem; /* Адаптивний заголовок */
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                font-size: 1.1rem; /* Менший підзаголовок */
+                margin-bottom: 25px;
+            }
+
+            .btn {
+                padding: 14px 30px; /* Компактніша кнопка */
+                font-size: 1.1rem;
+                width: 100%; /* Кнопка на всю ширину для зручності натискання пальцем */
+            }
+
+            .secret-message {
+                font-size: 1.1rem; /* Комфортний розмір тексту для телефонів */
+                line-height: 1.5;
+            }
+            
+            .secret-message.show {
+                margin-top: 20px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confetti-container" id="confettiBox"></div>
+
+    <div class="card">
+        <div class="cake-icon">🎂</div>
+        <h1>З Днем Народження кохана!</h1>
+        <p class="subtitle">Бажаю тобі отримати все що прийде на думку та незабутнього дня! ✨</p>
+        
+        <button class="btn" onclick="revealMessage()">Відкрити побажання</button>
+
+        <div class="secret-message" id="messageBox">
+            Нехай кожен день приносить приводи для усмішок та щастя, здоров'я буде міцним, а навколо завжди будуть щирі й улюблені люди. Щоб радість та нові неймовірні пригоди та подорожі завжди до тебе притягувались. Нехай усі мрії стають планами, а плани — реальністю! 🥂🎉
+        </div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.classList.toggle('show');
+            
+            const button = document.querySelector('.btn');
+            if(messageBox.classList.contains('show')) {
+                button.textContent = 'Згорнути';
+                
+                // Плавне докручування вниз після відкриття (корисно для мобільних)
+                setTimeout(() => {
+                    messageBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+            } else {
+                button.textContent = 'Відкрити побажання';
+            }
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confettiBox');
+            const colors = ['#ff4081', '#e91e63', '#9c27b0', '#00bcd4', '#4caf50', '#ffeb3b', '#ff9800'];
+            
+            // Визначаємо кількість конфеті залежно від ширини екрана
+            const count = window.innerWidth < 600 ? 35 : 70;
+            
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 4 + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `scale(${Math.random() * 0.7 + 0.3})`;
+                
+                container.appendChild(confetti);
+            }
+        }
+
+        window.onload = createConfetti;
+    </script>
+</body>
+</html>
